@@ -62,7 +62,7 @@ export default function Header() {
                       <Link
                         key={item.name}
                         href={item.href}
-                        className="text-lg font-medium transition-colors hover:text-primary"
+                        className="text-lg font-medium transition-colors hover:text-primary py-2"
                         onClick={() => setIsMobileMenuOpen(false)}
                       >
                         {item.name}
