@@ -20,14 +20,14 @@ export default function HeroSection() {
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/40 to-transparent"></div>
       <div className="relative z-10 container mx-auto px-4 text-center">
-        <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
+        <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl animate-fade-in-up">
           Your One-Stop Multipurpose Shop
         </h1>
-        <p className="mt-6 max-w-3xl mx-auto text-lg text-slate-200 md:text-xl">
+        <p className="mt-6 max-w-3xl mx-auto text-lg text-slate-200 md:text-xl animate-fade-in-up [animation-delay:0.2s]">
           From high-quality photocopies and official documents to online registrations, we provide fast, reliable, and affordable services to meet all your needs.
         </p>
-        <div className="mt-10">
-          <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">
+        <div className="mt-10 animate-fade-in-up [animation-delay:0.4s]">
+          <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg shadow-accent/20 hover:shadow-accent/40 transition-shadow duration-300">
             <Link href="#services">Explore Our Services</Link>
           </Button>
         </div>
