@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Copy, Menu, X } from "lucide-react";
+import { Copy, Menu, X, Phone, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
@@ -11,6 +11,7 @@ export default function Header() {
 
   const navItems = [
     { name: "Services", href: "#services" },
+    { name: "Pricing", href: "#pricing" },
     { name: "Contact", href: "#contact" },
   ];
 
@@ -36,7 +37,13 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex flex-1 items-center justify-end space-x-4">
+        <div className="flex flex-1 items-center justify-end space-x-2">
+          <Button asChild variant="outline" size="sm" className="hidden sm:flex">
+            <a href="tel:+2341234567890">
+              <Phone className="mr-2 h-4 w-4" />
+              +234 123 456 7890
+            </a>
+          </Button>
           <div className="md:hidden">
             <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
               <SheetTrigger asChild>
@@ -45,34 +52,41 @@ export default function Header() {
                   <span className="sr-only">Toggle Menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-full max-w-xs">
-                <SheetHeader>
-                  <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-                </SheetHeader>
-                <div className="flex h-full flex-col">
-                  <div className="flex items-center justify-between border-b pb-2">
-                    <Link href="/" className="flex items-center space-x-2" onClick={() => setIsMobileMenuOpen(false)}>
-                      <Copy className="h-6 w-6 text-primary" />
-                      <span className="font-bold font-headline">COPY-CONNECT</span>
-                    </Link>
-                    <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)}>
-                      <X className="h-5 w-5" />
-                      <span className="sr-only">Close Menu</span>
-                    </Button>
+              <SheetContent side="right" className="w-full max-w-xs p-0">
+                  <div className="flex h-full flex-col">
+                    <SheetHeader className="p-6 pb-2">
+                      <SheetTitle className="flex items-center space-x-2 text-left">
+                        <Copy className="h-6 w-6 text-primary" />
+                        <span className="font-bold font-headline">COPY-CONNECT</span>
+                      </SheetTitle>
+                    </SheetHeader>
+                    <nav className="mt-6 flex flex-col space-y-2 px-6">
+                      {navItems.map((item) => (
+                        <Link
+                          key={item.name}
+                          href={item.href}
+                          className="text-lg font-medium transition-colors hover:text-primary py-2"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                          {item.name}
+                        </Link>
+                      ))}
+                    </nav>
+                    <div className="mt-auto flex flex-col gap-2 border-t p-6">
+                       <Button asChild variant="outline" size="lg">
+                          <a href="tel:+2341234567890">
+                            <Phone className="mr-2 h-4 w-4" />
+                            Call Us
+                          </a>
+                        </Button>
+                        <Button asChild size="lg">
+                           <a href="https://wa.me/2341234567890" target="_blank" rel="noopener noreferrer">
+                              <MessageCircle className="mr-2 h-4 w-4" />
+                              WhatsApp
+                           </a>
+                        </Button>
+                    </div>
                   </div>
-                  <nav className="mt-6 flex flex-col space-y-4">
-                    {navItems.map((item) => (
-                      <Link
-                        key={item.name}
-                        href={item.href}
-                        className="text-lg font-medium transition-colors hover:text-primary py-2"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        {item.name}
-                      </Link>
-                    ))}
-                  </nav>
-                </div>
               </SheetContent>
             </Sheet>
           </div>

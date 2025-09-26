@@ -1,18 +1,31 @@
 import Link from "next/link";
-import { Copy } from "lucide-react";
+import { Copy, Phone, Mail } from "lucide-react";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full border-t">
-      <div className="container flex flex-col items-center justify-center gap-4 py-8 md:h-24 md:flex-row md:py-0">
-        <div className="flex flex-col items-center gap-4 px-8 md:flex-row md:gap-2 md:px-0">
+    <footer className="w-full border-t bg-muted/40">
+      <div className="container grid items-center gap-8 px-4 py-12 text-center md:grid-cols-3 md:px-6 md:text-left">
+        <div className="flex items-center justify-center space-x-2 md:justify-start">
           <Copy className="h-6 w-6 text-primary" />
-          <p className="text-center text-sm leading-loose text-muted-foreground md:text-left">
-            © {currentYear} COPY-CONNECT. All rights reserved.
-          </p>
+          <span className="font-bold font-headline">COPY-CONNECT</span>
         </div>
+        
+        <div className="flex flex-col items-center gap-2 text-sm text-muted-foreground">
+          <a href="tel:+2341234567890" className="flex items-center gap-2 hover:text-primary">
+            <Phone className="h-4 w-4" />
+            <span>+234 123 456 7890</span>
+          </a>
+          <a href="mailto:contact@copyconnect.com" className="flex items-center gap-2 hover:text-primary">
+            <Mail className="h-4 w-4" />
+            <span>contact@copyconnect.com</span>
+          </a>
+        </div>
+
+        <p className="text-center text-sm leading-loose text-muted-foreground md:text-right">
+          © {currentYear} COPY-CONNECT. All rights reserved.
+        </p>
       </div>
     </footer>
   );
