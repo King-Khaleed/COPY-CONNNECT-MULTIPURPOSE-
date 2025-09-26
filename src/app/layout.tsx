@@ -22,7 +22,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         {children}
-        <WhatsAppButton phoneNumber="+2341234567890" />
+        <WhatsAppButton phoneNumber="+2347063633859" />
         <Toaster />
       </body>
     </html>

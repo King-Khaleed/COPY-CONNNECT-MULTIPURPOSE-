@@ -39,9 +39,9 @@ export default function Header() {
 
         <div className="flex flex-1 items-center justify-end space-x-2">
           <Button asChild variant="outline" size="sm" className="hidden sm:flex">
-            <a href="tel:+2341234567890">
+            <a href="tel:+2347063633859">
               <Phone className="mr-2 h-4 w-4" />
-              +234 123 456 7890
+              +234 706 363 3859
             </a>
           </Button>
           <div className="md:hidden">
@@ -74,13 +74,13 @@ export default function Header() {
                     </nav>
                     <div className="mt-auto flex flex-col gap-2 border-t p-6">
                        <Button asChild variant="outline" size="lg">
-                          <a href="tel:+2341234567890">
+                          <a href="tel:+2347063633859">
                             <Phone className="mr-2 h-4 w-4" />
                             Call Us
                           </a>
                         </Button>
                         <Button asChild size="lg">
-                           <a href="https://wa.me/2341234567890" target="_blank" rel="noopener noreferrer">
+                           <a href="https://wa.me/2347063633859" target="_blank" rel="noopener noreferrer">
                               <MessageCircle className="mr-2 h-4 w-4" />
                               WhatsApp
                            </a>

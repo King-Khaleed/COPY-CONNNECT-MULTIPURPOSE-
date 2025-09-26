@@ -13,9 +13,9 @@ export default function Footer() {
         </div>
         
         <div className="flex flex-col items-center gap-2 text-sm text-muted-foreground">
-          <a href="tel:+2341234567890" className="flex items-center gap-2 hover:text-primary">
+          <a href="tel:+2347063633859" className="flex items-center gap-2 hover:text-primary">
             <Phone className="h-4 w-4" />
-            <span>+234 123 456 7890</span>
+            <span>+234 706 363 3859</span>
           </a>
           <a href="mailto:contact@copyconnect.com" className="flex items-center gap-2 hover:text-primary">
             <Mail className="h-4 w-4" />
