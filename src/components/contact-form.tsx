@@ -3,7 +3,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -15,8 +14,8 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { submitContactForm } from "@/app/actions";
-import { useTransition } from "react";
+
+const WHATSAPP_NUMBER = "2347063633859";
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -24,6 +23,9 @@ const formSchema = z.object({
   }),
   email: z.string().email({
     message: "Please enter a valid email address.",
+  }),
+  phoneNumber: z.string().min(10, {
+    message: "Please enter a valid phone number.",
   }),
   message: z.string().min(10, {
     message: "Message must be at least 10 characters.",
@@ -33,35 +35,29 @@ const formSchema = z.object({
 });
 
 export default function ContactForm() {
-  const { toast } = useToast();
-  const [isPending, startTransition] = useTransition();
-
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: "",
       email: "",
+      phoneNumber: "",
       message: "",
     },
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    startTransition(async () => {
-      const result = await submitContactForm(values);
-      if (result.success) {
-        toast({
-          title: "Message Sent!",
-          description: "Thank you for reaching out. We'll get back to you shortly.",
-        });
-        form.reset();
-      } else {
-        toast({
-          variant: "destructive",
-          title: "Uh oh! Something went wrong.",
-          description: "There was a problem with your request. Please try again.",
-        });
-      }
-    });
+    const { name, email, phoneNumber, message } = values;
+
+    const whatsappMessage = `Hello! I'm interested in your services.
+
+*Name:* ${name}
+*Email:* ${email}
+*Phone:* ${phoneNumber}
+*Message:* ${message}`;
+
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    form.reset();
   }
 
   return (
@@ -95,6 +91,19 @@ export default function ContactForm() {
         />
         <FormField
           control={form.control}
+          name="phoneNumber"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Phone Number</FormLabel>
+              <FormControl>
+                <Input placeholder="+234 123 456 7890" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
           name="message"
           render={({ field }) => (
             <FormItem>
@@ -110,8 +119,8 @@ export default function ContactForm() {
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground" disabled={isPending}>
-          {isPending ? "Sending..." : "Send Message"}
+        <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground" disabled={form.formState.isSubmitting}>
+          {form.formState.isSubmitting ? "Sending..." : "Send Message"}
         </Button>
       </form>
     </Form>
