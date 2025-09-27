@@ -31,11 +31,7 @@ export default function ServiceCatalog() {
                   <p className="mt-2 text-sm text-muted-foreground flex-grow">
                     {service.description}
                   </p>
-                  {service.price && (
-                    <Badge variant="secondary" className="mt-4">
-                      {service.price}
-                    </Badge>
-                  )}
+                  
                 </CardContent>
               </Card>
             </ScrollAnimator>
